@@ -1,0 +1,6 @@
+{
+  "name": "Work Shortcut",
+  "description": "Professional work shortcut and number verification utility app",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
