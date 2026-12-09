@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APKs (Universal)
 
 on:
   push:
@@ -30,11 +30,18 @@ jobs:
       run: |
         keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" || true
 
-    - name: Build Debug APK with Gradle
-      run: ./gradlew assembleDebug
+    - name: Build Debug and Release APKs with Gradle
+      run: ./gradlew assembleDebug assembleRelease || ./gradlew assembleDebug
 
-    - name: Upload APK artifact
+    - name: Upload Debug APK
       uses: actions/upload-artifact@v4
       with:
-        name: app-debug-apk
+        name: work-shortcut-debug-apk
         path: app/build/outputs/apk/debug/app-debug.apk
+
+    - name: Upload Release APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: work-shortcut-release-apk
+        path: app/build/outputs/apk/release/app-release.apk
+      continue-on-error: true
